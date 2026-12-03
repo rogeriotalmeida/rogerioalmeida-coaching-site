@@ -69,9 +69,11 @@
     color: var(--ink);
   }
   .brand-mark { width: 42px; height: auto; flex-shrink: 0; }
+  .brand-text { white-space: nowrap; }
+  .brand { flex-shrink: 0; }
   .brand em { font-style: normal; color: var(--accent); }
   .nav-right { display: flex; align-items: center; gap: 14px; }
-  .nav-links { display: flex; gap: 26px; }
+  .nav-links { display: flex; gap: 22px; }
   .nav-links a {
     text-decoration: none;
     font-weight: 500;
@@ -80,6 +82,7 @@
     padding-bottom: 4px;
     border-bottom: 2px solid transparent;
     transition: color .2s, border-color .2s;
+    white-space: nowrap;
   }
   .nav-links a:hover { color: var(--accent); }
   .nav-links a.active {
@@ -96,7 +99,10 @@
     font-size: 14px;
     text-decoration: none;
     transition: background .2s;
-    white-space: nowrap;
+    max-width: 140px;
+    flex-shrink: 0;
+    text-align: center;
+    line-height: 1.25;
   }
   .nav-cta:hover { background: var(--accent); }
 
@@ -124,7 +130,7 @@
   .lang-btn.active { background: var(--ink); color: var(--paper); }
   .lang-btn:hover:not(.active) { color: var(--ink); }
 
-  @media (max-width: 860px) { .nav-links { display: none; } }
+  @media (max-width: 1260px) { .nav-links { display: none; } }
   @media (max-width: 460px) { .nav-cta { display: none; } }
 
   /* ---------- HERO ---------- */
@@ -1356,7 +1362,7 @@
       'aria.home': 'Rogerio Almeida Coaching — início',
 
       'nav.about': 'Sobre',
-      'nav.benefit': 'Para quem é',
+      'nav.benefit': 'Quem eu ajudo',
       'nav.experience': 'Experiência',
       'nav.values': 'Princípios',
       'nav.services': 'Serviços',
@@ -1372,7 +1378,7 @@
 
       'mission.text': 'Caminhando ao seu lado nas mudanças de carreira e de vida, com a <strong>coragem</strong> e a <strong>clareza</strong> que você já tem. Juntos, construímos uma ponte para o que mais importa, ajudando você a se compreender melhor, alcançar seus objetivos e reencontrar sentido na sua vida.',
 
-      'benefit.label': '01 · Para quem é',
+      'benefit.label': '01 · Quem eu ajudo',
       'benefit.title': 'Você se identifica?',
       'benefit.intro': 'A maioria das pessoas me procura em um momento de virada, no trabalho, em casa ou em algum ponto entre os dois. Talvez você se reconheça em uma destas situações:',
       'benefit.b1.title': 'Sua carreira estagnou',
