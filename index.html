@@ -130,7 +130,7 @@
   .lang-btn.active { background: var(--ink); color: var(--paper); }
   .lang-btn:hover:not(.active) { color: var(--ink); }
 
-  @media (max-width: 1260px) { .nav-links { display: none; } }
+  @media (max-width: 1160px) { .nav-links { display: none; } }
   @media (max-width: 460px) { .nav-cta { display: none; } }
 
   /* ---------- HERO ---------- */
@@ -442,52 +442,6 @@
     color: var(--accent-deep);
     margin-bottom: 8px;
   }
-
-  /* ---------- VALUES ---------- */
-  .values-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-  }
-  .value-card {
-    background: var(--paper-warm);
-    border-radius: 16px;
-    padding: 32px 26px;
-    position: relative;
-    transition: transform .2s, background .2s;
-  }
-  .value-card:hover {
-    background: var(--ink);
-    color: var(--paper);
-    transform: translateY(-4px);
-  }
-  .value-card:hover .value-num { color: var(--accent); }
-  .value-num {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 900;
-    font-size: 44px;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 20px;
-    transition: color .2s;
-  }
-  .value-card h3 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 700;
-    font-size: 21px;
-    line-height: 1.2;
-    margin: 0 0 12px;
-    letter-spacing: -0.01em;
-  }
-  .value-card p { margin: 0; font-size: 14.5px; line-height: 1.5; }
-  /* Reserve equal title height so descriptions align at the top across cards.
-     Tallest title differs by language (EN max 2 lines, PT max 3), so reserve per-language. */
-  @media (min-width: 521px) {
-    html[lang="en"] .value-card h3 { min-height: 2.4em; }
-    html[lang="pt"] .value-card h3 { min-height: 3.6em; }
-  }
-  @media (max-width: 980px) { .values-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .values-grid { grid-template-columns: 1fr; } }
 
   /* ---------- SERVICES ---------- */
   .services-grid {
@@ -842,7 +796,6 @@
         <a href="#benefit" data-i18n="nav.benefit">Who I help</a>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#experience" data-i18n="nav.experience">Experience</a>
-        <a href="#values" data-i18n="nav.values">Values</a>
         <a href="#services" data-i18n="nav.services">Services</a>
         <a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -1016,47 +969,11 @@
   </div>
 </section>
 
-<!-- ============ VALUES ============ -->
-<section id="values" style="background: var(--paper-warm);">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-label" data-i18n="values.label">04 · Values</div>
-      <div>
-        <h2 class="section-title" data-i18n="values.title">The pillars I coach from</h2>
-        <p class="section-intro" data-i18n="values.intro">Every partnership I build is rooted in these four commitments, to you, and to the work we do together.</p>
-      </div>
-    </div>
-
-    <div class="values-grid">
-      <div class="value-card">
-        <div class="value-num">01</div>
-        <h3 data-i18n="values.v1.title">Bravery &amp; Fierce Resilience</h3>
-        <p data-i18n="values.v1.desc">Facing transitions with the strength and courage to keep moving forward, even when the path isn't clear yet.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-num">02</div>
-        <h3 data-i18n="values.v2.title">The Grace of Kindness</h3>
-        <p data-i18n="values.v2.desc">Rooting every coaching partnership in empathy, support, and real human connection.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-num">03</div>
-        <h3 data-i18n="values.v3.title">Honesty</h3>
-        <p data-i18n="values.v3.desc">Building trust through transparent, authentic communication, even when the truth is hard to hear.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-num">04</div>
-        <h3 data-i18n="values.v4.title">Fair-minded Action</h3>
-        <p data-i18n="values.v4.desc">Ensuring growth is driven by equity, balance, and clear purpose, never pressure or performance.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ SERVICES ============ -->
 <section id="services">
   <div class="container">
     <div class="section-head">
-      <div class="section-label" data-i18n="services.label">05 · Services</div>
+      <div class="section-label" data-i18n="services.label">04 · Services</div>
       <div>
         <h2 class="section-title" data-i18n="services.title">Ways we can work together</h2>
         <p class="section-intro" data-i18n="services.intro">Whether you're testing the waters or ready for a deeper engagement, there's a way in that fits where you are.</p>
@@ -1117,7 +1034,7 @@
 <section id="testimonials">
   <div class="container">
     <div class="section-head">
-      <div class="section-label" data-i18n="testimonials.label">06 · Testimonials</div>
+      <div class="section-label" data-i18n="testimonials.label">05 · Testimonials</div>
       <div>
         <h2 class="section-title" data-i18n="testimonials.title">What clients say</h2>
         <p class="section-intro" data-i18n="testimonials.intro">A few words from the executives and professionals I've had the privilege to coach.</p>
@@ -1138,7 +1055,7 @@
   <div class="container">
     <div class="contact-grid">
       <div>
-        <div class="section-label" style="color: var(--accent); border-color: var(--paper);" data-i18n="contact.label">07 · Get in touch</div>
+        <div class="section-label" style="color: var(--accent); border-color: var(--paper);" data-i18n="contact.label">06 · Get in touch</div>
         <h2 style="margin-top: 28px;" data-i18n="contact.title">Ready to begin? <em>Let's talk</em></h2>
         <p class="lead" data-i18n="contact.lead">The first step is a conversation. Book a free discovery call or send a note below; I read every message personally and reply within two business days.</p>
 
@@ -1233,7 +1150,6 @@
       'nav.about': 'About',
       'nav.benefit': 'Who I help',
       'nav.experience': 'Experience',
-      'nav.values': 'Values',
       'nav.services': 'Services',
       'nav.testimonials': 'Testimonials',
       'nav.contact': 'Contact',
@@ -1283,19 +1199,8 @@
       'exp.intro': 'The experience that shapes my coaching today started long before I called myself a coach.',
       'exp.p1': "For more than twenty years, I led teams across Canada and Latin America, in IT, supply chain, procurement and sales enablement. Some of my most meaningful moments came during times of change: building new teams from the ground up, bringing people together across cultures, and helping colleagues find their footing when the path ahead wasn't clear. Those years taught me that people don't need someone with all the answers. They need someone who listens, asks good questions and stays steady beside them. Today, I bring that same presence to the people I coach.",
 
-      'values.label': '04 · Values',
-      'values.title': 'The pillars I coach from',
-      'values.intro': 'Every partnership I build is rooted in these four commitments, to you, and to the work we do together.',
-      'values.v1.title': 'Bravery & Fierce Resilience',
-      'values.v1.desc': "Facing transitions with the strength and courage to keep moving forward, even when the path isn't clear yet.",
-      'values.v2.title': 'The Grace of Kindness',
-      'values.v2.desc': 'Rooting every coaching partnership in empathy, support, and real human connection.',
-      'values.v3.title': 'Honesty',
-      'values.v3.desc': 'Building trust through transparent, authentic communication, even when the truth is hard to hear.',
-      'values.v4.title': 'Fair-minded Action',
-      'values.v4.desc': 'Ensuring growth is driven by equity, balance, and clear purpose, never pressure or performance.',
 
-      'services.label': '05 · Services',
+      'services.label': '04 · Services',
       'services.title': 'Ways we can work together',
       'services.intro': "Whether you're testing the waters or ready for a deeper engagement, there's a way in that fits where you are.",
       'services.s1.title': 'Introductory Discovery Call',
@@ -1326,13 +1231,13 @@
       'services.sessions.label': 'Sessions',
       'services.sessions.value': 'Virtual, worldwide · English & Portuguese',
 
-      'testimonials.label': '06 · Testimonials',
+      'testimonials.label': '05 · Testimonials',
       'testimonials.title': 'What clients say',
       'testimonials.intro': "A few words from the executives and professionals I've had the privilege to coach.",
       'testimonials.t1.quote': 'Working with Rogerio Almeida in structured coaching sessions has been an invaluable part of my professional development. He brings a sharp, analytical perspective to every conversation, masterfully unpacking complex leadership hurdles and turning them into actionable strategies. His balanced approach to active listening and incisive curiosity consistently drives real clarity. Having already recommended his expertise to elite professional networks like GLG, I highly endorse Rogerio to any executive seeking a dedicated, results-oriented coach.',
       'testimonials.t1.author': '— J. Martin',
 
-      'contact.label': '07 · Get in touch',
+      'contact.label': '06 · Get in touch',
       'contact.title': "Ready to begin? <em>Let's talk</em>",
       'contact.lead': 'The first step is a conversation. Book a free discovery call or send a note below; I read every message personally and reply within two business days.',
       'contact.booking.title': 'Book a discovery call',
@@ -1364,7 +1269,6 @@
       'nav.about': 'Sobre',
       'nav.benefit': 'Quem eu ajudo',
       'nav.experience': 'Experiência',
-      'nav.values': 'Princípios',
       'nav.services': 'Serviços',
       'nav.testimonials': 'Depoimentos',
       'nav.contact': 'Contato',
@@ -1414,19 +1318,8 @@
       'exp.intro': 'A experiência que molda meu coaching hoje começou muito antes de eu me chamar de coach.',
       'exp.p1': 'Por mais de vinte anos, liderei equipes no Canadá e na América Latina, nas áreas de TI, supply chain, compras e sales enablement. Alguns dos meus momentos mais significativos aconteceram em tempos de mudança: formando novas equipes do zero, aproximando pessoas de diferentes culturas e ajudando colegas a encontrar o seu chão quando o caminho à frente não estava claro. Esses anos me ensinaram que as pessoas não precisam de alguém com todas as respostas. Elas precisam de alguém que escute, faça boas perguntas e permaneça firme ao seu lado. Hoje, ofereço essa mesma presença a cada pessoa que acompanho.',
 
-      'values.label': '04 · Princípios',
-      'values.title': 'Os pilares que sustentam meu coaching',
-      'values.intro': 'Toda parceria que construo é enraizada nesses quatro compromissos, com você e com o trabalho que fazemos juntos.',
-      'values.v1.title': 'Coragem e Resiliência Implacável',
-      'values.v1.desc': 'Enfrentar as transições com a força e a coragem para seguir em frente, mesmo quando o caminho ainda não está claro.',
-      'values.v2.title': 'Virtude da Gentileza',
-      'values.v2.desc': 'Enraizar toda parceria de coaching em empatia, apoio e conexão humana verdadeira.',
-      'values.v3.title': 'Honestidade',
-      'values.v3.desc': 'Construir confiança por meio de comunicação transparente e autêntica, mesmo quando a verdade é difícil de ouvir.',
-      'values.v4.title': 'Ação Justa',
-      'values.v4.desc': 'Garantir que o crescimento seja guiado por equidade, equilíbrio e propósito claro, nunca por pressão ou performance.',
 
-      'services.label': '05 · Serviços',
+      'services.label': '04 · Serviços',
       'services.title': 'Como podemos trabalhar juntos',
       'services.intro': 'Seja para uma primeira conversa ou para um engajamento mais profundo, existe uma porta de entrada para onde você está.',
       'services.s1.title': 'Conversa Introdutória',
@@ -1457,11 +1350,11 @@
       'services.sessions.label': 'Sessões',
       'services.sessions.value': 'Virtuais, internacionais · Inglês e Português',
 
-      'testimonials.label': '06 · Depoimentos',
+      'testimonials.label': '05 · Depoimentos',
       'testimonials.title': 'O que os clientes dizem',
       'testimonials.intro': 'Algumas palavras de executivos e profissionais que tive o privilégio de orientar.',
 
-      'contact.label': '07 · Fale comigo',
+      'contact.label': '06 · Fale comigo',
       'contact.title': 'Pronto para começar? <em>Vamos conversar</em>',
       'contact.lead': 'O primeiro passo é uma conversa. Agende uma conversa inicial gratuita ou envie uma mensagem abaixo; leio cada mensagem pessoalmente e respondo em até dois dias úteis.',
       'contact.booking.title': 'Agende uma conversa inicial',
