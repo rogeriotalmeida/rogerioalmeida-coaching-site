@@ -99,7 +99,7 @@
     font-size: 14px;
     text-decoration: none;
     transition: background .2s;
-    max-width: 140px;
+    white-space: nowrap;
     flex-shrink: 0;
     text-align: center;
     line-height: 1.25;
@@ -130,7 +130,7 @@
   .lang-btn.active { background: var(--ink); color: var(--paper); }
   .lang-btn:hover:not(.active) { color: var(--ink); }
 
-  @media (max-width: 1160px) { .nav-links { display: none; } }
+  @media (max-width: 1080px) { .nav-links { display: none; } }
   @media (max-width: 460px) { .nav-cta { display: none; } }
 
   /* ---------- HERO ---------- */
@@ -325,6 +325,7 @@
     max-width: 600px;
   }
   .benefit-cta .btn { flex-shrink: 0; }
+  .section-cta { margin-top: 56px; }
   @media (max-width: 760px) {
     .benefit-list { grid-template-columns: 1fr; gap: 26px; }
   }
@@ -442,156 +443,6 @@
     color: var(--accent-deep);
     margin-bottom: 8px;
   }
-
-  /* ---------- SERVICES ---------- */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .service-card {
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 18px;
-    padding: 36px 32px;
-    display: flex;
-    flex-direction: column;
-    transition: border-color .2s, transform .2s, box-shadow .2s;
-  }
-  .service-card:hover {
-    border-color: var(--ink);
-    transform: translateY(-4px);
-    box-shadow: 0 18px 40px -22px rgba(14,17,22,0.4);
-  }
-  .service-card.featured {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--ink);
-  }
-  .service-card.featured .service-price { color: var(--accent); }
-  .service-card.featured .service-list li::before { color: var(--accent); }
-  .service-card.featured .btn-ghost {
-    border-color: var(--paper);
-    color: var(--paper);
-  }
-  .service-card.featured .btn-ghost:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--paper);
-  }
-  .service-tag {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--paper);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 18px;
-    width: max-content;
-  }
-  /* Hide the "Most chosen" badge on all language versions */
-  .service-tag { display: none; }
-  .service-card h3 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 800;
-    font-size: 26px;
-    line-height: 1.15;
-    margin: 0 0 8px;
-    letter-spacing: -0.01em;
-  }
-  .service-desc { font-size: 15px; opacity: 0.85; margin: 0 0 20px; }
-  /* Reserve equal title/description height so content below lines up when cards are side by side */
-  @media (min-width: 921px) {
-    .service-card h3 { min-height: 2.3em; }   /* ~2 lines */
-    .service-desc { min-height: 4.8em; }       /* ~3 lines */
-  }
-  .service-price {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 900;
-    font-size: 30px;
-    color: var(--accent-deep);
-    margin-bottom: 4px;
-    letter-spacing: -0.02em;
-  }
-  .service-price small {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--muted);
-    font-family: 'Inter', sans-serif;
-  }
-  .service-prices-dual {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    margin-bottom: 4px;
-    flex-wrap: wrap;
-  }
-  .price-tier { display: flex; flex-direction: column; }
-  .price-value {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 900;
-    font-size: 30px;
-    color: var(--accent-deep);
-    letter-spacing: -0.02em;
-    line-height: 1;
-  }
-  .service-card.featured .price-value { color: var(--accent); }
-  .price-label {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    margin-top: 6px;
-    font-family: 'Inter', sans-serif;
-  }
-  .service-card.featured .price-label { color: rgba(250,247,242,0.7); }
-  .price-divider { width: 1px; height: 32px; background: var(--rule); }
-  .service-card.featured .price-divider { background: rgba(250,247,242,0.18); }
-  .price-note {
-    margin: 12px 0 0;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-  .service-card.featured .price-note { color: rgba(250,247,242,0.78); }
-  .service-list { list-style: none; margin: 24px 0 28px; padding: 0; flex: 1; }
-  .service-list li {
-    position: relative;
-    padding-left: 26px;
-    margin-bottom: 12px;
-    font-size: 14.5px;
-  }
-  .service-list li::before {
-    content: "→";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-weight: 700;
-  }
-  @media (max-width: 920px) { .services-grid { grid-template-columns: 1fr; } }
-  .services-note {
-    margin-top: 48px;
-    padding: 22px 28px;
-    background: var(--paper-warm);
-    border-radius: 12px;
-    border-left: 3px solid var(--accent);
-    max-width: 820px;
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    flex-wrap: wrap;
-  }
-  .services-note strong {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent-deep);
-    flex-shrink: 0;
-  }
-  .services-note span { font-size: 15.5px; color: var(--ink); }
 
   /* ---------- TESTIMONIALS ---------- */
   .testimonials-grid {
@@ -796,11 +647,9 @@
         <a href="#benefit" data-i18n="nav.benefit">Who I help</a>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#experience" data-i18n="nav.experience">Experience</a>
-        <a href="#services" data-i18n="nav.services">Services</a>
         <a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
-      <a href="#contact" class="nav-cta" data-i18n="nav.cta">Book a call</a>
+      <a href="#contact" class="nav-cta" data-i18n="nav.cta">Let's talk</a>
       <div class="lang-toggle" role="group" aria-label="Language selector">
         <button type="button" class="lang-btn active" data-lang="en">EN</button>
         <button type="button" class="lang-btn" data-lang="pt">PT</button>
@@ -819,10 +668,9 @@
     </svg>
     <div class="eyebrow" data-i18n="hero.eyebrow">Leadership · Career · Life &amp; Grief Coaching</div>
     <h1 data-i18n="hero.title">You don't have to navigate change <em>alone</em></h1>
-    <p class="lead" data-i18n="hero.lead">Whether you're stepping into bigger leadership, rethinking your career, or finding your way through a major life change or loss, coaching gives you the space to pause, see clearly and move forward with confidence. Together, we'll deepen your self-awareness, reconnect with what matters most and turn insight into practical next steps.<br><br><strong>Book your complimentary discovery call today and take the first step toward the change you're ready for.</strong></p>
+    <p class="lead" data-i18n="hero.lead">Whether you're stepping into bigger leadership, rethinking your career, or finding your way through a major life change or loss, coaching gives you the space to pause, see clearly and move forward with confidence. Together, we'll deepen your self-awareness, reconnect with what matters most and turn insight into practical next steps.<br><br><strong>Every good coaching partnership starts with trust. Our first hour together, at no cost, includes time to get to know each other and a real coaching experience, so we can both decide if we're the right fit.</strong></p>
     <div class="cta-row">
-      <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Book a free discovery call <span class="arrow">→</span></a>
-      <a href="#services" class="btn btn-ghost" data-i18n="hero.cta2">See how I work</a>
+      <a href="#contact" class="btn btn-primary" data-i18n="cta.book">Book your first conversation →</a>
     </div>
   </div>
 </section>
@@ -894,7 +742,7 @@
 
     <div class="benefit-cta">
       <p data-i18n="benefit.nudge">If any of these feel familiar, that's exactly where we start.</p>
-      <a href="#contact" class="btn btn-primary" data-i18n="benefit.cta">Book a discovery call →</a>
+      <a href="#contact" class="btn btn-primary" data-i18n="cta.book">Book your first conversation →</a>
     </div>
   </div>
 </section>
@@ -949,6 +797,10 @@
         </div>
       </div>
     </div>
+
+    <div class="section-cta">
+      <a href="#contact" class="btn btn-primary" data-i18n="cta.book">Book your first conversation →</a>
+    </div>
   </div>
 </section>
 
@@ -966,66 +818,9 @@
     <div class="experience-prose">
       <p data-i18n="exp.p1">For more than twenty years, I led teams across Canada and Latin America, in IT, supply chain, procurement and sales enablement. Some of my most meaningful moments came during times of change: building new teams from the ground up, bringing people together across cultures, and helping colleagues find their footing when the path ahead wasn't clear. Those years taught me that people don't need someone with all the answers. They need someone who listens, asks good questions and stays steady beside them. Today, I bring that same presence to the people I coach.</p>
     </div>
-  </div>
-</section>
 
-<!-- ============ SERVICES ============ -->
-<section id="services">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-label" data-i18n="services.label">04 · Services</div>
-      <div>
-        <h2 class="section-title" data-i18n="services.title">Ways we can work together</h2>
-        <p class="section-intro" data-i18n="services.intro">Whether you're testing the waters or ready for a deeper engagement, there's a way in that fits where you are.</p>
-      </div>
-    </div>
-
-    <div class="services-grid">
-      <div class="service-card">
-        <h3 data-i18n="services.s1.title">Introductory Discovery Call</h3>
-        <p class="service-desc" data-i18n="services.s1.desc">A free, low-pressure conversation to explore what you're navigating and whether we're a good fit.</p>
-        <div class="service-price"><span data-i18n="services.s1.price">Free</span> <small data-i18n="services.s1.duration">· 30 min</small></div>
-        <ul class="service-list">
-          <li data-i18n="services.s1.li1">30-minute virtual call</li>
-          <li data-i18n="services.s1.li2">No commitment to continue</li>
-          <li data-i18n="services.s1.li3">Get a sense of how I work</li>
-          <li data-i18n="services.s1.li4">Leave with one clear next step</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost" data-i18n="services.s1.btn">Book a call →</a>
-      </div>
-
-      <div class="service-card featured">
-        <h3 data-i18n="services.s2.title">Multi-Session Package</h3>
-        <p class="service-desc" data-i18n="services.s2.desc">Deep, sustained coaching for big transitions, a new role, a career pivot, a leadership leap, or a season of grief or loss.</p>
-        <div class="service-prices-dual">
-          <span class="price-value" data-i18n="services.s2.options">3 · 6 · 9 sessions</span>
-        </div>
-        <p class="price-note" data-i18n="services.s2.discount">The 6- and 9-session packages come at a discounted rate compared to the 3-session package.</p>
-        <ul class="service-list">
-          <li data-i18n="services.s2.li1">60-minute one-to-one sessions</li>
-          <li data-i18n="services.s2.li4">Custom goals and progress check-ins</li>
-        </ul>
-        <span class="service-tag" data-i18n="services.s2.tag">Most chosen</span>
-        <a href="#contact" class="btn btn-ghost" data-i18n="services.s2.btn">Get started →</a>
-      </div>
-
-      <div class="service-card">
-        <h3 data-i18n="services.s3.title">Group Coaching &amp; Workshops</h3>
-        <p class="service-desc" data-i18n="services.s3.desc">Cohort-based programs and bespoke workshops for teams navigating change together.</p>
-        <div class="service-price"><span data-i18n="services.s3.sessions">6 sessions</span></div>
-        <ul class="service-list">
-          <li data-i18n="services.s3.li1">Small-group cohorts (6–8 people)</li>
-          <li data-i18n="services.s3.li2">Six biweekly sessions over 3 months</li>
-          <li data-i18n="services.s3.li3">Team and organizational offerings</li>
-          <li data-i18n="services.s3.li4">Custom curriculum design available</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost" data-i18n="services.s3.btn">Inquire →</a>
-      </div>
-    </div>
-
-    <div class="services-note">
-      <strong data-i18n="services.sessions.label">Sessions</strong>
-      <span data-i18n="services.sessions.value">Virtual, worldwide · English &amp; Portuguese</span>
+    <div class="section-cta">
+      <a href="#contact" class="btn btn-primary" data-i18n="cta.book">Book your first conversation →</a>
     </div>
   </div>
 </section>
@@ -1034,7 +829,7 @@
 <section id="testimonials">
   <div class="container">
     <div class="section-head">
-      <div class="section-label" data-i18n="testimonials.label">05 · Testimonials</div>
+      <div class="section-label" data-i18n="testimonials.label">04 · Testimonials</div>
       <div>
         <h2 class="section-title" data-i18n="testimonials.title">What clients say</h2>
         <p class="section-intro" data-i18n="testimonials.intro">A few words from the executives and professionals I've had the privilege to coach.</p>
@@ -1047,6 +842,10 @@
         <p class="testimonial-author" data-i18n="testimonials.t1.author">— J. Martin</p>
       </div>
     </div>
+
+    <div class="section-cta">
+      <a href="#contact" class="btn btn-primary" data-i18n="cta.book">Book your first conversation →</a>
+    </div>
   </div>
 </section>
 
@@ -1055,13 +854,13 @@
   <div class="container">
     <div class="contact-grid">
       <div>
-        <div class="section-label" style="color: var(--accent); border-color: var(--paper);" data-i18n="contact.label">06 · Get in touch</div>
-        <h2 style="margin-top: 28px;" data-i18n="contact.title">Ready to begin? <em>Let's talk</em></h2>
-        <p class="lead" data-i18n="contact.lead">The first step is a conversation. Book a free discovery call or send a note below; I read every message personally and reply within two business days.</p>
+        <div class="section-label" style="color: var(--accent); border-color: var(--paper);" data-i18n="contact.label">05 · Get in touch</div>
+        <h2 style="margin-top: 28px;" data-i18n="contact.title">Let's <em>talk</em></h2>
+        <p class="lead" data-i18n="contact.lead">The first step is a conversation. Our first hour together is at no cost, so we can get to know each other, you can experience how I coach, and we can both decide whether there's a connection and if working together feels right.</p>
 
         <div class="booking-card">
-          <h4 data-i18n="contact.booking.title">Book a discovery call</h4>
-          <p data-i18n="contact.booking.desc">30 minutes, free, no commitment. Pick a time that works for you.</p>
+          <h4 data-i18n="contact.booking.title">Book your first conversation</h4>
+          <p data-i18n="contact.booking.desc">Not a sales call. One hour, at no cost and with no commitment: time to get to know each other and a real coaching experience.</p>
           <a href="https://calendly.com/rtalmeida" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="contact.booking.btn">
             Open booking calendar →
           </a>
@@ -1150,16 +949,13 @@
       'nav.about': 'About',
       'nav.benefit': 'Who I help',
       'nav.experience': 'Experience',
-      'nav.services': 'Services',
       'nav.testimonials': 'Testimonials',
-      'nav.contact': 'Contact',
-      'nav.cta': 'Book a call',
+      'nav.cta': "Let's talk",
+      'cta.book': 'Book your first conversation →',
 
       'hero.eyebrow': 'Leadership · Career · Life & Grief Coaching',
       'hero.title': "You don't have to navigate change <em>alone</em>",
-      'hero.lead': "Whether you're stepping into bigger leadership, rethinking your career, or finding your way through a major life change or loss, coaching gives you the space to pause, see clearly and move forward with confidence. Together, we'll deepen your self-awareness, reconnect with what matters most and turn insight into practical next steps.<br><br><strong>Book your complimentary discovery call today and take the first step toward the change you're ready for.</strong>",
-      'hero.cta1': 'Book a free discovery call <span class="arrow">→</span>',
-      'hero.cta2': 'See how I work',
+      'hero.lead': "Whether you're stepping into bigger leadership, rethinking your career, or finding your way through a major life change or loss, coaching gives you the space to pause, see clearly and move forward with confidence. Together, we'll deepen your self-awareness, reconnect with what matters most and turn insight into practical next steps.<br><br><strong>Every good coaching partnership starts with trust. Our first hour together, at no cost, includes time to get to know each other and a real coaching experience, so we can both decide if we're the right fit.</strong>",
 
       'mission.text': 'Partnering with you through career and life changes, with the <strong>bravery</strong> and <strong>clarity</strong> you already carry. Together, we build a bridge to what matters most, helping you understand yourself better, reach your goals and rediscover meaning in your life.',
 
@@ -1179,7 +975,6 @@
       'benefit.b6.title': 'Your confidence has taken a hit',
       'benefit.b6.desc': "Self-doubt has crept in, and it's affecting how you show up at work and with the people who matter to you.",
       'benefit.nudge': "If any of these feel familiar, that's exactly where we start.",
-      'benefit.cta': 'Book a discovery call →',
       'about.label': '02 · About',
       'about.title': "Hi, I'm Rogerio",
       'about.intro': 'A coach for the moments when something has to change, and you want a steady, honest partner walking alongside you.',
@@ -1200,48 +995,18 @@
       'exp.p1': "For more than twenty years, I led teams across Canada and Latin America, in IT, supply chain, procurement and sales enablement. Some of my most meaningful moments came during times of change: building new teams from the ground up, bringing people together across cultures, and helping colleagues find their footing when the path ahead wasn't clear. Those years taught me that people don't need someone with all the answers. They need someone who listens, asks good questions and stays steady beside them. Today, I bring that same presence to the people I coach.",
 
 
-      'services.label': '04 · Services',
-      'services.title': 'Ways we can work together',
-      'services.intro': "Whether you're testing the waters or ready for a deeper engagement, there's a way in that fits where you are.",
-      'services.s1.title': 'Introductory Discovery Call',
-      'services.s1.desc': "A free, low-pressure conversation to explore what you're navigating and whether we're a good fit.",
-      'services.s1.price': 'Free',
-      'services.s1.duration': '· 30 min',
-      'services.s1.li1': '30-minute virtual call',
-      'services.s1.li2': 'No commitment to continue',
-      'services.s1.li3': 'Get a sense of how I work',
-      'services.s1.li4': 'Leave with one clear next step',
-      'services.s1.btn': 'Book a call →',
-      'services.s2.tag': 'Most chosen',
-      'services.s2.title': 'Multi-Session Package',
-      'services.s2.desc': 'Deep, sustained coaching for big transitions, a new role, a career pivot, a leadership leap, or a season of grief or loss.',
-      'services.s2.options': '3 · 6 · 9 sessions',
-      'services.s2.discount': 'The 6- and 9-session packages come at a discounted rate compared to the 3-session package.',
-      'services.s2.li1': '60-minute one-to-one sessions',
-      'services.s2.li4': 'Custom goals and progress check-ins',
-      'services.s2.btn': 'Get started →',
-      'services.s3.title': 'Group Coaching & Workshops',
-      'services.s3.desc': 'Cohort-based programs and bespoke workshops for teams navigating change together.',
-      'services.s3.sessions': '6 sessions',
-      'services.s3.li1': 'Small-group cohorts (6–8 people)',
-      'services.s3.li2': 'Six biweekly sessions over 3 months',
-      'services.s3.li3': 'Team and organizational offerings',
-      'services.s3.li4': 'Custom curriculum design available',
-      'services.s3.btn': 'Inquire →',
-      'services.sessions.label': 'Sessions',
-      'services.sessions.value': 'Virtual, worldwide · English & Portuguese',
 
-      'testimonials.label': '05 · Testimonials',
+      'testimonials.label': '04 · Testimonials',
       'testimonials.title': 'What clients say',
       'testimonials.intro': "A few words from the executives and professionals I've had the privilege to coach.",
       'testimonials.t1.quote': 'Working with Rogerio Almeida in structured coaching sessions has been an invaluable part of my professional development. He brings a sharp, analytical perspective to every conversation, masterfully unpacking complex leadership hurdles and turning them into actionable strategies. His balanced approach to active listening and incisive curiosity consistently drives real clarity. Having already recommended his expertise to elite professional networks like GLG, I highly endorse Rogerio to any executive seeking a dedicated, results-oriented coach.',
       'testimonials.t1.author': '— J. Martin',
 
-      'contact.label': '06 · Get in touch',
-      'contact.title': "Ready to begin? <em>Let's talk</em>",
-      'contact.lead': 'The first step is a conversation. Book a free discovery call or send a note below; I read every message personally and reply within two business days.',
-      'contact.booking.title': 'Book a discovery call',
-      'contact.booking.desc': '30 minutes, free, no commitment. Pick a time that works for you.',
+      'contact.label': '05 · Get in touch',
+      'contact.title': "Let's <em>talk</em>",
+      'contact.lead': "The first step is a conversation. Our first hour together is at no cost, so we can get to know each other, you can experience how I coach, and we can both decide whether there's a connection and if working together feels right.",
+      'contact.booking.title': 'Book your first conversation',
+      'contact.booking.desc': 'Not a sales call. One hour, at no cost and with no commitment: time to get to know each other and a real coaching experience.',
       'contact.booking.btn': 'Open booking calendar →',
       'contact.linkedin': 'Or connect on LinkedIn',
       'form.title': 'Or send a note',
@@ -1269,16 +1034,13 @@
       'nav.about': 'Sobre',
       'nav.benefit': 'Quem eu ajudo',
       'nav.experience': 'Experiência',
-      'nav.services': 'Serviços',
       'nav.testimonials': 'Depoimentos',
-      'nav.contact': 'Contato',
-      'nav.cta': 'Agende uma conversa',
+      'nav.cta': 'Vamos conversar',
+      'cta.book': 'Agende sua primeira conversa →',
 
       'hero.eyebrow': 'Liderança · Carreira · Coaching de Vida e Luto',
       'hero.title': 'Você não precisa enfrentar mudanças <em>sozinho</em>',
-      'hero.lead': 'Seja assumindo uma liderança maior, repensando sua carreira ou encontrando seu caminho em meio a uma grande mudança de vida ou a uma perda, o coaching oferece o espaço para fazer uma pausa, enxergar com clareza e seguir em frente com confiança. Juntos, aprofundamos seu autoconhecimento, reconectamos você com o que mais importa e transformamos percepções em próximos passos práticos.<br><br><strong>Agende sua conversa inicial gratuita hoje e dê o primeiro passo rumo à mudança que você está pronto para fazer.</strong>',
-      'hero.cta1': 'Agende uma conversa inicial grátis <span class="arrow">→</span>',
-      'hero.cta2': 'Veja como trabalho',
+      'hero.lead': 'Seja assumindo uma liderança maior, repensando sua carreira ou encontrando seu caminho em meio a uma grande mudança de vida ou a uma perda, o coaching oferece o espaço para fazer uma pausa, enxergar com clareza e seguir em frente com confiança. Juntos, aprofundamos seu autoconhecimento, reconectamos você com o que mais importa e transformamos percepções em próximos passos práticos.<br><br><strong>Toda boa parceria de coaching começa com confiança. Nossa primeira hora juntos, sem custo, inclui um momento para nos conhecermos e uma experiência real de coaching, para que ambos possamos decidir se esta parceria faz sentido.</strong>',
 
       'mission.text': 'Caminhando ao seu lado nas mudanças de carreira e de vida, com a <strong>coragem</strong> e a <strong>clareza</strong> que você já tem. Juntos, construímos uma ponte para o que mais importa, ajudando você a se compreender melhor, alcançar seus objetivos e reencontrar sentido na sua vida.',
 
@@ -1298,7 +1060,6 @@
       'benefit.b6.title': 'Sua confiança foi abalada',
       'benefit.b6.desc': 'A insegurança chegou e está afetando a forma como você se apresenta no trabalho e com as pessoas que importam para você.',
       'benefit.nudge': 'Se algo aqui soa familiar, é exatamente por aí que começamos.',
-      'benefit.cta': 'Agende uma conversa inicial →',
       'about.label': '02 · Sobre',
       'about.title': 'Olá, sou o Rogerio',
       'about.intro': 'Um coach para os momentos em que algo precisa mudar, e você quer um parceiro firme e honesto caminhando ao seu lado.',
@@ -1319,46 +1080,16 @@
       'exp.p1': 'Por mais de vinte anos, liderei equipes no Canadá e na América Latina, nas áreas de TI, supply chain, compras e sales enablement. Alguns dos meus momentos mais significativos aconteceram em tempos de mudança: formando novas equipes do zero, aproximando pessoas de diferentes culturas e ajudando colegas a encontrar o seu chão quando o caminho à frente não estava claro. Esses anos me ensinaram que as pessoas não precisam de alguém com todas as respostas. Elas precisam de alguém que escute, faça boas perguntas e permaneça firme ao seu lado. Hoje, ofereço essa mesma presença a cada pessoa que acompanho.',
 
 
-      'services.label': '04 · Serviços',
-      'services.title': 'Como podemos trabalhar juntos',
-      'services.intro': 'Seja para uma primeira conversa ou para um engajamento mais profundo, existe uma porta de entrada para onde você está.',
-      'services.s1.title': 'Conversa Introdutória',
-      'services.s1.desc': 'Uma conversa gratuita e sem pressão para explorar o que você está vivendo e se faz sentido seguirmos juntos.',
-      'services.s1.price': 'Grátis',
-      'services.s1.duration': '· 30 min',
-      'services.s1.li1': 'Conversa virtual de 30 minutos',
-      'services.s1.li2': 'Sem compromisso de continuidade',
-      'services.s1.li3': 'Conheça como trabalho',
-      'services.s1.li4': 'Termine com um próximo passo claro',
-      'services.s1.btn': 'Agende uma conversa →',
-      'services.s2.tag': 'Mais escolhido',
-      'services.s2.title': 'Pacote Multi-Sessão',
-      'services.s2.desc': 'Coaching profundo e contínuo para grandes transições, um novo cargo, uma reviravolta de carreira, um salto de liderança, ou um período de luto ou perda.',
-      'services.s2.options': '3 · 6 · 9 sessões',
-      'services.s2.discount': 'Os pacotes de 6 e 9 sessões têm um valor com desconto em relação ao pacote de 3 sessões.',
-      'services.s2.li1': 'Sessões individuais de 60 minutos',
-      'services.s2.li4': 'Metas personalizadas e acompanhamento de progresso',
-      'services.s2.btn': 'Começar →',
-      'services.s3.title': 'Coaching em Grupo e Workshops',
-      'services.s3.desc': 'Programas em grupo e workshops sob medida para equipes navegando mudanças juntas.',
-      'services.s3.sessions': '6 sessões',
-      'services.s3.li1': 'Grupos pequenos (6 a 8 pessoas)',
-      'services.s3.li2': 'Seis sessões quinzenais ao longo de 3 meses',
-      'services.s3.li3': 'Ofertas para equipes e organizações',
-      'services.s3.li4': 'Design de currículo personalizado disponível',
-      'services.s3.btn': 'Solicite informações →',
-      'services.sessions.label': 'Sessões',
-      'services.sessions.value': 'Virtuais, internacionais · Inglês e Português',
 
-      'testimonials.label': '05 · Depoimentos',
+      'testimonials.label': '04 · Depoimentos',
       'testimonials.title': 'O que os clientes dizem',
       'testimonials.intro': 'Algumas palavras de executivos e profissionais que tive o privilégio de orientar.',
 
-      'contact.label': '06 · Fale comigo',
-      'contact.title': 'Pronto para começar? <em>Vamos conversar</em>',
-      'contact.lead': 'O primeiro passo é uma conversa. Agende uma conversa inicial gratuita ou envie uma mensagem abaixo; leio cada mensagem pessoalmente e respondo em até dois dias úteis.',
-      'contact.booking.title': 'Agende uma conversa inicial',
-      'contact.booking.desc': '30 minutos, grátis, sem compromisso. Escolha o horário que funciona para você.',
+      'contact.label': '05 · Fale comigo',
+      'contact.title': 'Vamos <em>conversar</em>',
+      'contact.lead': 'O primeiro passo é uma conversa. Nossa primeira hora é sem custo, para nos conhecermos, você vivenciar o meu jeito de fazer coaching e, juntos, decidirmos se existe uma conexão e se faz sentido continuarmos.',
+      'contact.booking.title': 'Agende sua primeira conversa',
+      'contact.booking.desc': 'Não é uma conversa de vendas. Uma hora, sem custo e sem compromisso: um momento para nos conhecermos e uma experiência real de coaching.',
       'contact.booking.btn': 'Abrir calendário →',
       'contact.linkedin': 'Ou conecte-se no LinkedIn',
       'form.title': 'Ou envie uma mensagem',
